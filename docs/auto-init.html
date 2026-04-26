@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaysa - Auto-init</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/script.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+    <!-- --- -->
+    <link rel="stylesheet" href="assets/kaysa.min.css">
+    <style>
+        .custom-container-style {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            border: 1px solid #eee;
+        }
+
+        body.dark-mode .custom-container-style {
+            border-color: rgba(55, 55, 56, 1);
+        }
+
+        .custom-item-style {
+            min-width: 200px;
+            height: 150px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border-radius: var(--radius-md);
+        }
+
+        body.dark-mode .custom-item-style {
+            background: rgba(55, 55, 56, 1);
+        }
+    </style>
+</head>
+
+<body>
+<script>if(sessionStorage.getItem("dark-mode"))document.body.classList.add("dark-mode")</script>
+    <header>
+        <nav class="top-navbar">
+            <div class="nav-container">
+                <a href="index.html" class="nav-logo">Kaysa</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li>
+                        <a href="javascript:void(0)" onclick="openPopup(); return false;">Examples</a>
+                    </li>
+                    <li><a href="https://github.com/edukah/kaysa" target="_blank">GitHub</a></li>
+                </ul>
+                <div class="navi-popup-overlay" id="examplesPopupOverlay" onclick="closePopup()">
+                    <div class="navi-popup" id="examplesPopup" onclick="event.stopPropagation()">
+                        <h3>Examples</h3>
+                        <ul>
+                            <li><a href="basic.html">Basic</a></li>
+                            <li><a href="scrollbar.html">with Scrollbar</a></li>
+                            <li><a href="auto-init.html">Auto-init</a></li>
+                        </ul>
+                        <button class="close-popup" onclick="closePopup()">✕</button>
+                    </div>
+                </div>
+                <div class="dark-mode-button-container">
+                    <div class="mode-toggle-switch" onclick="toggleMode()"></div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="content-container">
+            <div class="content-header">
+                <h1>Kaysa Slider</h1>
+                <p>Kaysa - Auto-init via <code>[data-kaysa]</code></p>
+            </div>
+
+            <div data-kaysa
+                 data-kaysa-scroll-speed="0.7"
+                 class="custom-container-style">
+                <div class="custom-item-style">A1</div>
+                <div class="custom-item-style">A2</div>
+                <div class="custom-item-style">A3</div>
+                <div class="custom-item-style">A4</div>
+                <div class="custom-item-style">A5</div>
+            </div>
+
+            <div data-kaysa
+                 data-kaysa-gap="20px"
+                 data-kaysa-enhanced-scrollbar="true"
+                 class="custom-container-style">
+                <div class="custom-item-style">B1</div>
+                <div class="custom-item-style">B2</div>
+                <div class="custom-item-style">B3</div>
+                <div class="custom-item-style">B4</div>
+                <div class="custom-item-style">B5</div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Kaysa Slider &copy; <span id="currentYear"></span> | MIT License</p>
+    </footer>
+    <script type="module">
+        import Kaysa from './assets/kaysa.esm.js';
+        Kaysa.autoInit();
+    </script>
+    <nav class="bottom-tab">
+        <div class="bottom-tab__bar">
+            <a href="index.html" class="bottom-tab__item">
+                <i class="ph-bold ph-house"></i>
+                <span>Home</span>
+            </a>
+            <button class="bottom-tab__item" onclick="openPopup()">
+                <i class="ph-bold ph-squares-four"></i>
+                <span>Examples</span>
+            </button>
+            <button class="bottom-tab__item" onclick="toggleMode()">
+                <i class="ph-bold ph-moon"></i>
+                <span>Theme</span>
+            </button>
+            <a href="https://github.com/edukah/kaysa" target="_blank" class="bottom-tab__item">
+                <i class="ph-bold ph-github-logo"></i>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </nav>
+</body>
+
+</html>

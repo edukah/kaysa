@@ -108,6 +108,38 @@ Kaysa also allows configuring behavior using `data-*` attributes directly in HTM
 </div>
 ```
 
+### Auto-init (bulk)
+
+Mark elements with `data-kaysa` and call `Kaysa.autoInit()` to initialize all of them at once:
+
+```html
+<div class="slider" data-kaysa data-kaysa-scroll-speed="0.7">…</div>
+<div class="slider" data-kaysa data-kaysa-gap="20px" data-kaysa-enhanced-scrollbar="true">…</div>
+
+<script type="module">
+  import Kaysa from 'https://cdn.jsdelivr.net/npm/kaysa/dist/kaysa.esm.js';
+  Kaysa.autoInit();
+</script>
+```
+
+Default selector is `[data-kaysa]`. Override with a custom selector: `Kaysa.autoInit('.my-slider')`.
+
+The constructor already parses `data-kaysa-*` attributes — `autoInit()` is purely a batch convenience wrapper.
+
+### Type coercion
+
+`data-kaysa-*` attribute values are automatically coerced into native types before merging into config:
+
+| Attribute value                    | Becomes              |
+|------------------------------------|----------------------|
+| `"true"` / `"false"`               | `boolean`            |
+| `"null"`                           | `null`               |
+| `"0.7"` / `"15"`                   | `number`             |
+| `'["a","b"]'` / `'{"k":1}'`        | parsed array/object  |
+| anything else                      | `string`             |
+
+So `data-kaysa-enhanced-scrollbar="false"` correctly becomes `false`, not the truthy string `"false"`.
+
 ### Dark Mode Integration
 
 Add `.dark-mode` class to `<body>` to activate dark theme:
@@ -194,6 +226,14 @@ slider.remove(2);  // Remove 3rd item
 | `destroy()`               | Full cleanup — removes listeners, observers, buttons, and state. |
 | `enable()`                | Re-enables interactions after `disable()`.                       |
 | `disable()`               | Temporarily disables all slider interactions.                    |
+
+### Static Methods
+
+| Method                          | Description                                                                |
+|---------------------------------|----------------------------------------------------------------------------|
+| `Kaysa.autoInit(selector?)`     | Initializes all matching elements (default selector: `[data-kaysa]`).      |
+| `Kaysa.getInstance(element)`    | Returns the Kaysa instance attached to an element or its ancestor.         |
+| `Kaysa.help()`                  | Prints styled documentation in the browser console.                        |
 
 > **Note:** Navigation buttons are automatically hidden when content doesn't overflow. They reappear dynamically as items are added or the container is resized.
 

@@ -333,6 +333,17 @@ class Kaysa {
   }
 
   /**
+   * Auto-init all `[data-kaysa]` elements on the page.
+   * Constructor already parses `data-kaysa-*` attributes — this is a batch wrapper.
+   *
+   * @param {string} [selector='[data-kaysa]']
+   * @returns {Kaysa[]} Created instances
+   */
+  static autoInit (selector = '[data-kaysa]') {
+    return [...document.querySelectorAll(selector)].map(el => new Kaysa({ target: el }));
+  }
+
+  /**
    * Static method to display documentation in the console.
    */
   static help () {

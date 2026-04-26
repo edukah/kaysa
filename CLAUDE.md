@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Kaysa is a zero-dependency vanilla JavaScript horizontal slider/carousel library. It exports as a **UMD** global (`Kaysa`) and supports configuration via both JavaScript API and HTML `data-*` attributes. Part of the workbench monorepo — consumed by Dükkan and other projects via the `@kaysa` webpack alias.
+Kaysa is a zero-dependency vanilla JavaScript horizontal slider/carousel library. It ships as **ESM** (`dist/kaysa.esm.js`) and supports configuration via both JavaScript API and HTML `data-*` attributes. Part of the workbench monorepo — consumed by Dükkan and other projects via the `@kaysa` webpack alias.
 
 ## Build Commands
 
@@ -25,6 +25,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 - Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()` are public
 - Uses a `Map` for config storage (`this.#config`)
 - Config merge priority (highest wins): HTML `data-kaysa-*` attributes → JS config object → `Kaysa.DEFAULTS`
+- `data-kaysa-*` values are coerced via `#coerceDataValue` static helper (Tepsi parity): `'true'`/`'false'` → boolean, `'null'` → null, numeric → Number, JSON `[`/`{` → parsed, else string. Foreign `data-*` attributes (no `kaysa` prefix) are ignored — only matching attributes leak into config
 - On init: wraps children in `.kaysa__items` container (if not already present), creates nav buttons, attaches scroll/hover listeners
 
 **Module:** `src/js/modules/enhanced-scrollbar.js`
@@ -41,6 +42,11 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 - `destroy()` — Full cleanup: removes listeners, observers, buttons, enhanced scrollbar, CSS classes, and config
 - `enable()` — Re-enables interactions after `disable()`
 - `disable()` — Temporarily disables all interactions (`scroll`, `add`, `remove` become no-ops, adds `is-disabled` class)
+
+**Static API:**
+- `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa({ target: el })` for each. Returns the array of instances. Tepsi pattern parity
+- `Kaysa.getInstance(element)` — Retrieves the instance attached to an element or its `.kaysa__container` ancestor
+- `Kaysa.help()` — Prints styled documentation in the browser console
 
 **Error Handling:** Merkezi `handleError(error, context)` metodu kurtarılabilir hataları yakalar. `onError` config callback'i ile dinlenebilir:
 
@@ -73,8 +79,8 @@ Entry: `src/scss/main.scss` → imports base + modules.
 Webpack 5 + Babel 7 + Dart Sass (modern API) + ESLint 9. Three config files:
 
 - `webpack.common.js` — Shared: Babel transpilation, SCSS extraction, ESLint plugin, sass `loadPaths` set to parent dir for cross-project imports
-- `webpack.dev.js` — Dev server with hot reload, CORS headers, optional SSL; outputs to `dev/`; UMD global name: `kaysa` (lowercase)
-- `webpack.prod.js` — TerserPlugin minification (drops console, strips comments); outputs to `dist/`; UMD global name: `Kaysa`
+- `webpack.dev.js` — Dev server with hot reload, CORS headers, optional SSL; outputs ESM to `dev/`
+- `webpack.prod.js` — TerserPlugin minification (drops console, strips comments); outputs ESM to `dist/kaysa.esm.js`
 
 CSS is extracted via a `.junk` entry trick — SCSS entry produces a `.junk` file that gets cleaned up post-build by CleanWebpackPlugin.
 
