@@ -72,9 +72,11 @@ class Kaysa {
     const configFromAttributes = {};
 
     Object.entries(this.#container.dataset).forEach(([key, value]) => {
+      if (!key.startsWith('kaysa')) return;
       const rawKey = key.replace('kaysa', '');
+      if (!rawKey) return;
       const keyToConfig = rawKey.charAt(0).toLowerCase() + rawKey.slice(1);
-      configFromAttributes[keyToConfig] = value;
+      configFromAttributes[keyToConfig] = Kaysa.#coerceDataValue(value);
     });
 
     [Kaysa.DEFAULTS, customConfig, configFromAttributes].forEach(source => {
@@ -83,6 +85,31 @@ class Kaysa {
       });
     });
 
+  }
+
+  /**
+   * Coerce a `data-*` attribute string value into its native type.
+   * Mirrors Tepsi parity: 'true'/'false' → boolean, 'null' → null,
+   * numeric → Number, JSON array/object → parsed, else string.
+   *
+   * @param {string} val - Raw attribute string
+   * @returns {*} Coerced value
+   */
+  static #coerceDataValue (val) {
+    if (val === 'true')  return true;
+    if (val === 'false') return false;
+    if (val === 'null')  return null;
+
+    const trimmed = val.trim();
+    if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+      try { return JSON.parse(trimmed); } catch { /* fall through to string */ }
+    }
+
+    if (val !== '' && !isNaN(val) && !isNaN(parseFloat(val))) {
+      return Number(val);
+    }
+
+    return val;
   }
 
   #handleError (error, context = {}) {
