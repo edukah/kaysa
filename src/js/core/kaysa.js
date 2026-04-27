@@ -105,7 +105,7 @@ class Kaysa {
     return val;
   }
 
-  #handleError (error, context = {}) {
+  handleError (error, context = {}) {
     const onError = this.#config.get('onError');
 
     if (typeof onError === 'function') {
@@ -158,7 +158,7 @@ class Kaysa {
     try {
       this.#enhancedScrollbar = new EnhancedScrollbar(this.#container, this.#config.get('scrollbarOptions'));
     } catch (err) {
-      this.#handleError(err, { module: 'kaysa', operation: 'initScrollbar' });
+      this.handleError(err, { module: 'kaysa', operation: 'initScrollbar' });
     }
   }
 
@@ -261,7 +261,7 @@ class Kaysa {
 
       this.#updateButtons();
     } catch (error) {
-      this.#handleError(error, { module: 'kaysa', operation: 'add', element });
+      this.handleError(error, { module: 'kaysa', operation: 'add', element });
     }
   }
 
@@ -282,7 +282,7 @@ class Kaysa {
         this.#updateButtons();
       }
     } catch (error) {
-      this.#handleError(error, { module: 'kaysa', operation: 'remove', index });
+      this.handleError(error, { module: 'kaysa', operation: 'remove', index });
     }
   }
 
