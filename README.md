@@ -42,7 +42,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://unpkg.com/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://unpkg.com/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa('.slider');
+  const slider = new Kaysa({ target: '.slider' });
 </script>
 ```
 
@@ -52,7 +52,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://cdn.jsdelivr.net/npm/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa('.slider');
+  const slider = new Kaysa({ target: '.slider' });
 </script>
 ```
 
@@ -62,7 +62,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edukah/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://cdn.jsdelivr.net/gh/edukah/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa('.slider');
+  const slider = new Kaysa({ target: '.slider' });
 </script>
 ```
 
@@ -157,7 +157,8 @@ Add `.dark-mode` class to `<body>` to activate dark theme:
 ### JavaScript Configuration
 
 ```javascript
-new Kaysa('.slider', {       // first arg: selector or element
+new Kaysa({
+  target: '.slider',           // CSS selector string or HTMLElement (REQUIRED)
   scrollSpeed: 0.7,
   gap: '20px',
   enhancedScrollbar: true,
@@ -244,7 +245,8 @@ slider.remove(2);  // Remove 3rd item
 Kaysa provides a centralized error handling mechanism via the `onError` callback. All recoverable errors (`initScrollbar`, `add()`, `remove()`) are routed through this callback.
 
 ```javascript
-new Kaysa('.slider', {
+new Kaysa({
+  target: '.slider',
   onError: (error, context) => {
     // context: { module, operation, element? }
     console.log(error, context);

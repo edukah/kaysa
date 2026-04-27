@@ -55,7 +55,8 @@
     <script>
         // Initialize Kaysa Carousel
         document.addEventListener('DOMContentLoaded', () => {
-            new Kaysa('#custom-kaysa-contianer', {
+            new Kaysa({
+      target: '#custom-kaysa-contianer',
                 scrollSpeed: 0.7,
                 enhancedScrollbar: true
             });

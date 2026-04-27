@@ -21,7 +21,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 **Entry point:** `src/js/index.js` → assigns `Kaysa` class to `globalThis.Kaysa`
 
 **Core class:** `src/js/core/kaysa.js`
-- Constructor signature: `new Kaysa(target, options = {})` where `target` is a CSS selector string or HTMLElement (Tepsi/Swiper/Splide industry pattern)
+- Constructor signature: `new Kaysa(options = {})` — single options object. `options.target` is a CSS selector string or HTMLElement (REQUIRED). All 5 widget libs and Sadrazam Pattern A modules share this single-options pattern (CodeMirror 6 / Backbone style)
 - Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()`, `handleError()` are public
 - Uses a `Map` for options storage (`this.#options`)
 - Config merge priority (highest wins): HTML `data-kaysa-*` attributes → JS config object → `Kaysa.DEFAULTS`
@@ -45,14 +45,15 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 - `destroy()` — Full cleanup: removes listeners, observers, buttons, enhanced scrollbar, CSS classes, and config
 
 **Static API:**
-- `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa(el)` for each. Returns the array of instances. Tepsi pattern parity
+- `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa({ target: el })` for each. Returns the array of instances. Tepsi pattern parity
 - `Kaysa.getInstance(element)` — Retrieves the instance attached to an element or its `.kaysa__container` ancestor
 - `Kaysa.help()` — Prints styled documentation in the browser console
 
 **Error Handling:** Merkezi `handleError(error, context)` metodu kurtarılabilir hataları yakalar. `onError` config callback'i ile dinlenebilir:
 
 ```javascript
-const slider = new Kaysa('#container', {
+const slider = new Kaysa({
+  target: '#container',
   onError: (error, context) => {
     // context: { module, operation, element? }
     console.log(error, context);

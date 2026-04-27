@@ -30,15 +30,15 @@ class Kaysa {
    * @param {string|HTMLElement} target - CSS selector or DOM element
    * @param {Object} [config={}] - Configuration options
    */
-  constructor (target, options = {}) {
-    if (target == null) {
-      throw new Error('Kaysa: `target` parameter is required');
+  constructor (options = {}) {
+    if (options.target == null) {
+      throw new Error('Kaysa: `target` is required');
     }
 
-    this.#container = typeof target === 'string' ? document.querySelector(target) : target;
+    this.#container = typeof options.target === 'string' ? document.querySelector(options.target) : options.target;
 
     if (!(this.#container instanceof globalThis.HTMLElement)) {
-      throw new Error(`Kaysa: Element "${target}" not found`);
+      throw new Error(`Kaysa: Element "${options.target}" not found`);
     }
 
     if (this.#container.__kaysa) return this.#container.__kaysa;
@@ -333,7 +333,7 @@ class Kaysa {
    * @returns {Kaysa[]} Created instances
    */
   static autoInit (selector = '[data-kaysa]') {
-    return [...document.querySelectorAll(selector)].map(el => new Kaysa(el));
+    return [...document.querySelectorAll(selector)].map(el => new Kaysa({ target: el }));
   }
 
   /**
