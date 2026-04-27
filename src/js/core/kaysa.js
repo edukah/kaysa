@@ -35,7 +35,7 @@ class Kaysa {
       throw new Error('Kaysa: `target` parameter is required');
     }
 
-    this.#container = typeof target === 'string' ? document.querySelector(target) || document.getElementById(target.replace('#', '')) : target;
+    this.#container = typeof target === 'string' ? document.querySelector(target) : target;
 
     if (!(this.#container instanceof globalThis.HTMLElement)) {
       throw new Error(`Kaysa: Element "${target}" not found`);
