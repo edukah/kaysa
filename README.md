@@ -20,7 +20,7 @@ Modular horizontal slider with touch controls, custom scrollbars, and responsive
 
 ## Installation & Initialization
 
-> **Note:** The first argument (`target`) is required and must be a CSS selector string or a DOM element. The second argument (`config`) is optional.
+> **Note:** The first argument (`target`) is required and must be a CSS selector string or a DOM element. The second argument (`options`) is optional.
 
 ### npm
 
