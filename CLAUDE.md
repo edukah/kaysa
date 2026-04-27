@@ -21,7 +21,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 **Entry point:** `src/js/index.js` → assigns `Kaysa` class to `globalThis.Kaysa`
 
 **Core class:** `src/js/core/kaysa.js`
-- Constructor accepts an `HTMLElement` or a config object with a required `target` property
+- Constructor signature: `new Kaysa(target, config = {})` where `target` is a CSS selector string or HTMLElement (Tepsi/Swiper/Splide industry pattern)
 - Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()` are public
 - Uses a `Map` for config storage (`this.#config`)
 - Config merge priority (highest wins): HTML `data-kaysa-*` attributes → JS config object → `Kaysa.DEFAULTS`
@@ -44,7 +44,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 - `disable()` — Temporarily disables all interactions (`scroll`, `add`, `remove` become no-ops, adds `is-disabled` class)
 
 **Static API:**
-- `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa({ target: el })` for each. Returns the array of instances. Tepsi pattern parity
+- `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa(el)` for each. Returns the array of instances. Tepsi pattern parity
 - `Kaysa.getInstance(element)` — Retrieves the instance attached to an element or its `.kaysa__container` ancestor
 - `Kaysa.help()` — Prints styled documentation in the browser console
 

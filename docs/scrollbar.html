@@ -113,8 +113,7 @@
                 container.innerHTML += `<div class="custom-item-style">${item}</div>`;
             });
 
-            new Kaysa({
-                target: '#slider',
+            new Kaysa('#slider', {
                 enhancedScrollbar: true,
                 prevButtonContent: "<i class='ph-bold ph-caret-left'></i>",
                 nextButtonContent: "<i class='ph-bold ph-caret-right'></i>",

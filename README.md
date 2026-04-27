@@ -20,7 +20,7 @@ Modular horizontal slider with touch controls, custom scrollbars, and responsive
 
 ## Installation & Initialization
 
-> **Note:** The `target` parameter is required and must be a valid DOM element or selector. All other options are optional.
+> **Note:** The first argument (`target`) is required and must be a CSS selector string or a DOM element. The second argument (`config`) is optional.
 
 ### npm
 
@@ -42,7 +42,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://unpkg.com/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://unpkg.com/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa({ target: '.slider' });
+  const slider = new Kaysa('.slider');
 </script>
 ```
 
@@ -52,7 +52,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://cdn.jsdelivr.net/npm/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa({ target: '.slider' });
+  const slider = new Kaysa('.slider');
 </script>
 ```
 
@@ -62,7 +62,7 @@ import Kaysa from 'kaysa';
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/edukah/kaysa/dist/kaysa.min.css">
 <script type="module">
   import Kaysa from 'https://cdn.jsdelivr.net/gh/edukah/kaysa/dist/kaysa.esm.js';
-  const slider = new Kaysa({ target: '.slider' });
+  const slider = new Kaysa('.slider');
 </script>
 ```
 
@@ -157,8 +157,7 @@ Add `.dark-mode` class to `<body>` to activate dark theme:
 ### JavaScript Configuration
 
 ```javascript
-new Kaysa({
-  target: '.slider',        // Required - selector or element
+new Kaysa('.slider', {       // first arg: selector or element
   scrollSpeed: 0.7,
   gap: '20px',
   enhancedScrollbar: true,
@@ -201,7 +200,7 @@ new Kaysa({
 After initialization, you can dynamically manage slider items:
 
 ```javascript
-const slider = new Kaysa({ target: '.slider' });
+const slider = new Kaysa('.slider');
 
 // Add an element to the end
 const item = document.createElement('div');
@@ -244,8 +243,7 @@ slider.remove(2);  // Remove 3rd item
 Kaysa provides a centralized error handling mechanism via the `onError` callback. All recoverable errors (`initScrollbar`, `add()`, `remove()`) are routed through this callback.
 
 ```javascript
-new Kaysa({
-  target: '.slider',
+new Kaysa('.slider', {
   onError: (error, context) => {
     // context: { module, operation, element? }
     console.log(error, context);

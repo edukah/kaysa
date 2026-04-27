@@ -25,37 +25,30 @@ class Kaysa {
   #resizeObserver;
 
   /**
-   * Initialize Kaysa slider
-   * @param {HTMLElement|Object} input - HTML element or configuration object
+   * Initialize Kaysa slider.
+   *
+   * @param {string|HTMLElement} target - CSS selector or DOM element
+   * @param {Object} [config={}] - Configuration options
    */
-  constructor (targetOrConfig = {}) {
-    // If targetOrConfig is an HTMLElement, accept it as the target
-    if (targetOrConfig instanceof globalThis.HTMLElement) {
+  constructor (target, config = {}) {
+    if (target == null) {
+      throw new Error('Kaysa: `target` parameter is required');
+    }
 
-      this.#container = targetOrConfig;
-      this.#config.set('target', targetOrConfig);
-    } else if (typeof targetOrConfig === 'object') {
-      if (!targetOrConfig.target) throw new Error('Kaysa: "target" parameter is required');
+    this.#container = typeof target === 'string' ? document.querySelector(target) || document.getElementById(target.replace('#', '')) : target;
 
-      this.#container = typeof targetOrConfig.target === 'string'? document.querySelector(targetOrConfig.target) || document.getElementById(targetOrConfig.target.replace('#', '')): targetOrConfig.target;
-
-      if (!this.#container) throw new Error(`Kaysa: Element "${targetOrConfig.target}" not found`);
-
-      // Merge configuration
-      this.#mergeConfig(targetOrConfig);
-    } else {
-      throw new TypeError('Kaysa: Input must be an HTMLElement or a configuration object');
+    if (!(this.#container instanceof globalThis.HTMLElement)) {
+      throw new Error(`Kaysa: Element "${target}" not found`);
     }
 
     if (this.#container.__kaysa) return this.#container.__kaysa;
 
-    // Prepare and initialize slider structure
+    this.#mergeConfig(config);
     this.#prepareStructure();
     this.#init();
 
     this.#container.__kaysa = this;
 
-    // Make content visible
     this.#showContent();
   }
 
@@ -340,7 +333,7 @@ class Kaysa {
    * @returns {Kaysa[]} Created instances
    */
   static autoInit (selector = '[data-kaysa]') {
-    return [...document.querySelectorAll(selector)].map(el => new Kaysa({ target: el }));
+    return [...document.querySelectorAll(selector)].map(el => new Kaysa(el));
   }
 
   /**
