@@ -22,7 +22,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 
 **Core class:** `src/js/core/kaysa.js`
 - Constructor signature: `new Kaysa(target, config = {})` where `target` is a CSS selector string or HTMLElement (Tepsi/Swiper/Splide industry pattern)
-- Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()` are public
+- Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()`, `handleError()` are public
 - Uses a `Map` for config storage (`this.#config`)
 - Config merge priority (highest wins): HTML `data-kaysa-*` attributes → JS config object → `Kaysa.DEFAULTS`
 - `data-kaysa-*` values are coerced via `#coerceDataValue` static helper (Tepsi parity): `'true'`/`'false'` → boolean, `'null'` → null, numeric → Number, JSON `[`/`{` → parsed, else string. Foreign `data-*` attributes (no `kaysa` prefix) are ignored — only matching attributes leak into config
@@ -39,9 +39,10 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 - `add(element, index?)` — Adds an element to the slider. `index` optional, defaults to end
 - `remove(index?)` — Removes an element from the slider. `index` optional, defaults to last item
 - `scroll(direction)` — Scrolls the slider ('left' or 'right')
-- `destroy()` — Full cleanup: removes listeners, observers, buttons, enhanced scrollbar, CSS classes, and config
 - `enable()` — Re-enables interactions after `disable()`
 - `disable()` — Temporarily disables all interactions (`scroll`, `add`, `remove` become no-ops, adds `is-disabled` class)
+- `handleError(error, context?)` — Routes recoverable errors through the consumer's `onError` callback (or `console.error` fallback). Public for plugin/module use; internal call sites also use it
+- `destroy()` — Full cleanup: removes listeners, observers, buttons, enhanced scrollbar, CSS classes, and config
 
 **Static API:**
 - `Kaysa.autoInit(selector?)` — Queries `[data-kaysa]` (or custom selector) and instantiates `new Kaysa(el)` for each. Returns the array of instances. Tepsi pattern parity

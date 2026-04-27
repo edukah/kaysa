@@ -222,9 +222,10 @@ slider.remove(2);  // Remove 3rd item
 | `add(element, index?)`    | Adds an element to the slider. Appends to end if index omitted.  |
 | `remove(index?)`          | Removes an element. Removes last item if index omitted.          |
 | `scroll(direction)`       | Scrolls the slider (`'left'` or `'right'`).                      |
-| `destroy()`               | Full cleanup — removes listeners, observers, buttons, and state. |
 | `enable()`                | Re-enables interactions after `disable()`.                       |
 | `disable()`               | Temporarily disables all slider interactions.                    |
+| `handleError(err, ctx)`   | Routes error to `onError` callback; falls back to `console.error`. |
+| `destroy()`               | Full cleanup — removes listeners, observers, buttons, and state. |
 
 ### Static Methods
 
