@@ -32,7 +32,8 @@
   "scripts": {
     "dev": "webpack serve --config webpack.dev.js",
     "build": "webpack --config webpack.prod.js",
-    "release": "npm run build && mkdir -p docs/assets && cp --remove-destination -r dist/. docs/assets"
+    "release": "npm run build && mkdir -p docs/assets && cp --remove-destination -r dist/. docs/assets",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "kaysa",
