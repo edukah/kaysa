@@ -48,6 +48,7 @@
   {"text": "  slider.scroll(direction)       — Scroll the slider ('left' or 'right')", "style": "color: #fd79a8;"},
   {"text": "  slider.disable()               — Disable all interactions", "style": "color: #fd79a8;"},
   {"text": "  slider.enable()                — Re-enable interactions", "style": "color: #fd79a8;"},
+  {"text": "  slider.handleError(err, ctx)   — Route error to onError callback (fallback console.error)", "style": "color: #fd79a8;"},
   {"text": "  slider.destroy()               — Full cleanup (listeners, observers, DOM)", "style": "color: #fd79a8;"},
   {"text": "", "style": ""},
   {"text": "Static Methods:", "style": "color: #00b894; font-weight: bold; font-size: 1.2em;"},

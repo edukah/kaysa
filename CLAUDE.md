@@ -52,8 +52,7 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 **Error Handling:** Merkezi `handleError(error, context)` metodu kurtarılabilir hataları yakalar. `onError` config callback'i ile dinlenebilir:
 
 ```javascript
-const slider = new Kaysa({
-  target: '#container',
+const slider = new Kaysa('#container', {
   onError: (error, context) => {
     // context: { module, operation, element? }
     console.log(error, context);
