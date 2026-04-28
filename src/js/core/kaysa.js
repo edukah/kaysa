@@ -12,7 +12,7 @@ class Kaysa {
   };
 
   // --- Private Class Fields ---
-  #options = new Map();
+  #config = new Map();
   #container;
   #itemsContainer;
   #prevBtn;
@@ -27,23 +27,22 @@ class Kaysa {
   /**
    * Initialize Kaysa slider.
    *
-   * @param {string|HTMLElement} target - CSS selector or DOM element
-   * @param {Object} [config={}] - Configuration options
+   * @param {Object} [config={}] - Configuration object (must include `target`).
    */
-  constructor (options = {}) {
-    if (options.target == null) {
+  constructor (config = {}) {
+    if (config.target == null) {
       throw new Error('Kaysa: `target` is required');
     }
 
-    this.#container = typeof options.target === 'string' ? document.querySelector(options.target) : options.target;
+    this.#container = typeof config.target === 'string' ? document.querySelector(config.target) : config.target;
 
     if (!(this.#container instanceof globalThis.HTMLElement)) {
-      throw new Error(`Kaysa: Element "${options.target}" not found`);
+      throw new Error(`Kaysa: Element "${config.target}" not found`);
     }
 
     if (this.#container.__kaysa) return this.#container.__kaysa;
 
-    this.#mergeOptions(options);
+    this.#mergeConfig(config);
     this.#prepareStructure();
     this.#init();
 
@@ -58,23 +57,23 @@ class Kaysa {
 
   /**
    * Merge configuration with defaults
-   * @param {Object} customOptions - User-provided options
+   * @param {Object} customConfig - User-provided config
    */
-  #mergeOptions (customOptions) {
-  // data-attributes → options keys
-    const optionsFromAttributes = {};
+  #mergeConfig (customConfig) {
+  // data-attributes → config keys
+    const configFromAttributes = {};
 
     Object.entries(this.#container.dataset).forEach(([key, value]) => {
       if (!key.startsWith('kaysa')) return;
       const rawKey = key.replace('kaysa', '');
       if (!rawKey) return;
-      const optionKey = rawKey.charAt(0).toLowerCase() + rawKey.slice(1);
-      optionsFromAttributes[optionKey] = Kaysa.#coerceDataValue(value);
+      const configKey = rawKey.charAt(0).toLowerCase() + rawKey.slice(1);
+      configFromAttributes[configKey] = Kaysa.#coerceDataValue(value);
     });
 
-    [Kaysa.DEFAULTS, customOptions, optionsFromAttributes].forEach(source => {
+    [Kaysa.DEFAULTS, customConfig, configFromAttributes].forEach(source => {
       Object.entries(source).forEach(([key, value]) => {
-        this.#options.set(key, value);
+        this.#config.set(key, value);
       });
     });
 
@@ -106,7 +105,7 @@ class Kaysa {
   }
 
   handleError (error, context = {}) {
-    const onError = this.#options.get('onError');
+    const onError = this.#config.get('onError');
 
     if (typeof onError === 'function') {
       try {
@@ -128,7 +127,7 @@ class Kaysa {
     if (!this.#itemsContainer) {
       this.#itemsContainer = document.createElement('div');
       this.#itemsContainer.className = 'kaysa__items';
-      this.#itemsContainer.style.gap = this.#options.get('gap');
+      this.#itemsContainer.style.gap = this.#config.get('gap');
 
       while (this.#container.firstChild) {
         this.#itemsContainer.appendChild(this.#container.firstChild);
@@ -144,7 +143,7 @@ class Kaysa {
      * Initialize slider components
      */
   #init () {
-    if (this.#options.get('enhancedScrollbar')) {
+    if (this.#config.get('enhancedScrollbar')) {
       this.#initScrollbar();
     }
     this.#initButtons();
@@ -156,7 +155,7 @@ class Kaysa {
      */
   #initScrollbar () {
     try {
-      this.#enhancedScrollbar = new EnhancedScrollbar(this.#container, this.#options.get('scrollbarOptions'));
+      this.#enhancedScrollbar = new EnhancedScrollbar(this.#container, this.#config.get('scrollbarOptions'));
     } catch (err) {
       this.handleError(err, { module: 'kaysa', operation: 'initScrollbar' });
     }
@@ -182,7 +181,7 @@ class Kaysa {
     btn.className = `kaysa__button kaysa__button--${direction}`;
 
     // Get button content from configuration
-    const content = this.#options.get(`${direction === 'left' ? 'prevButtonContent' : 'nextButtonContent'}`);
+    const content = this.#config.get(`${direction === 'left' ? 'prevButtonContent' : 'nextButtonContent'}`);
     btn.innerHTML = content || (direction === 'left' ? '<' : '>');
 
     this.#container.appendChild(btn);
@@ -214,7 +213,7 @@ class Kaysa {
   scroll (direction) {
     if (this.#disabled) return;
 
-    const amount = this.#itemsContainer.clientWidth * this.#options.get('scrollSpeed');
+    const amount = this.#itemsContainer.clientWidth * this.#config.get('scrollSpeed');
     this.#itemsContainer.scrollBy({
       left: direction === 'right' ? amount : -amount,
       behavior: 'smooth'
@@ -302,7 +301,7 @@ class Kaysa {
 
     this.#container.classList.remove('kaysa__container', 'is-visible');
     delete this.#container.__kaysa;
-    this.#options.clear();
+    this.#config.clear();
   }
 
   enable () {

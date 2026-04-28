@@ -21,7 +21,7 @@
   {"text": "  - Example: <body class=\"dark-mode\">", "style": ""},
   {"text": "", "style": ""},
   {"text": "JavaScript Example:", "style": "color: #0984e3; font-weight: bold;"},
-  {"text": "new Kaysa({  // single options object", "style": ""},
+  {"text": "new Kaysa({  // single config object", "style": ""},
   {"text": "    target: '#slider',  // REQUIRED — selector or HTMLElement", "style": ""},
   {"text": "    scrollSpeed: 0.7,  // Optional", "style": ""},
   {"text": "    gap: '20px',       // Optional", "style": ""},
