@@ -20,7 +20,7 @@ Modular horizontal slider with touch controls, custom scrollbars, and responsive
 
 ## Installation & Initialization
 
-> **Note:** The constructor takes a single `options` object. `options.target` (CSS selector string or DOM element) is required.
+> **Note:** The constructor takes a single `config` object. `config.target` (CSS selector string or DOM element) is required.
 
 ### npm
 

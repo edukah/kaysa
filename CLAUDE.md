@@ -21,9 +21,9 @@ No test suite exists. Validation is via ESLint (runs automatically on every buil
 **Entry point:** `src/js/index.js` → assigns `Kaysa` class to `globalThis.Kaysa`
 
 **Core class:** `src/js/core/kaysa.js`
-- Constructor signature: `new Kaysa(options = {})` — single options object. `options.target` is a CSS selector string or HTMLElement (REQUIRED). All 5 widget libs and Sadrazam Pattern A modules share this single-options pattern (CodeMirror 6 / Backbone style)
+- Constructor signature: `new Kaysa(config = {})` — single config object. `config.target` is a CSS selector string or HTMLElement (REQUIRED). All 5 widget libs and Sadrazam Pattern A modules share this single-config pattern (CodeMirror 6 / Backbone style)
 - Uses ES2022 `#` private class fields — all internal state and methods are truly private, only `scroll()`, `add()`, `remove()`, `destroy()`, `enable()`, `disable()`, `handleError()` are public
-- Uses a `Map` for options storage (`this.#options`)
+- Uses a `Map` for config storage (`this.#config`)
 - Config merge priority (highest wins): HTML `data-kaysa-*` attributes → JS config object → `Kaysa.DEFAULTS`
 - `data-kaysa-*` values are coerced via `#coerceDataValue` static helper (Tepsi parity): `'true'`/`'false'` → boolean, `'null'` → null, numeric → Number, JSON `[`/`{` → parsed, else string. Foreign `data-*` attributes (no `kaysa` prefix) are ignored — only matching attributes leak into config
 - On init: wraps children in `.kaysa__items` container (if not already present), creates nav buttons, attaches scroll/hover listeners
