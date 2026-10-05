@@ -28,6 +28,7 @@ Thumbs.db
 !README.md
 !CLAUDE.md
 !CHANGELOG.md
+!docs/audits/*.md
 .htaccess
 /archive
 
